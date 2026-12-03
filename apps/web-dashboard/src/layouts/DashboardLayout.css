@@ -1,0 +1,90 @@
+
+.dashboard-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #EAE1EB;
+  overflow-x: hidden;
+}
+
+.sidebar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 1;
+  z-index: 10;
+  transition: width 0.3s ease, opacity 0.25s ease;
+}
+
+.sidebar-container.visible {
+  width: 250px;
+  opacity: 1;
+}
+
+.sidebar-container.hidden {
+  width: 0;
+  opacity: 0;
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 250px;
+  display: flex;
+  flex-direction: column;
+  background: #EAE1EB;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar-container.hidden + .dashboard-main {
+  margin-left: 0;
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 20px;
+  left: 270px;
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #C5B2CC;
+  border-radius: 10px;
+  background: #D7C9DC;
+  color: #49354E;
+  font-size: 20px;
+  cursor: pointer;
+  transition: left 0.3s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.sidebar-toggle:hover {
+  background: #C5B2CC;
+}
+
+.sidebar-toggle:active {
+  background: #B49DBD;
+  transform: scale(0.96);
+}
+
+.sidebar-toggle:focus-visible {
+  outline: 2px solid #765B79;
+  outline-offset: 3px;
+}
+
+.sidebar-container.hidden ~ .dashboard-main .sidebar-toggle {
+  left: 20px;
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  padding: 76px 28px 28px;
+  background: #EAE1EB;
+}

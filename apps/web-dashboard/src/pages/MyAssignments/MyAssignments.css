@@ -1,0 +1,228 @@
+
+.assignments-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  color: #49354E;
+}
+
+.assignments-heading h1 {
+  font-size: 27px;
+  font-weight: 650;
+}
+
+.assignments-heading p {
+  margin-top: 7px;
+  color: #765B79;
+  font-size: 14px;
+}
+
+.assignments-search {
+  height: 44px;
+  max-width: 650px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  border: 1px solid #C5B2CC;
+  border-radius: 11px;
+  background: #D7C9DC;
+  color: #765B79;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.assignments-search:focus-within {
+  border-color: #765B79;
+  box-shadow: 0 0 0 3px rgba(118, 91, 121, 0.12);
+}
+
+.assignments-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #49354E;
+  font-size: 13px;
+}
+
+.assignments-search input::placeholder {
+  color: #765B79;
+}
+
+.assignment-status-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.assignment-filter {
+  padding: 9px 17px;
+  border: 1px solid #C5B2CC;
+  border-radius: 20px;
+  background: #D7C9DC;
+  color: #49354E;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.assignment-filter:hover {
+  background: #C5B2CC;
+}
+
+.assignment-filter:active {
+  background: #B49DBD;
+  transform: scale(0.97);
+}
+
+.assignment-filter.active {
+  border-color: #49354E;
+  background: #49354E;
+  color: #EAE1EB;
+}
+
+.assignments-results {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assignments-results-heading h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.assignments-results-heading p {
+  margin-top: 6px;
+  color: #765B79;
+  font-size: 13px;
+}
+
+.assignment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.assignment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 20px;
+  border: 1px solid #C5B2CC;
+  border-radius: 14px;
+  background: #D7C9DC;
+  transition: background 0.2s ease;
+}
+
+.assignment-card:hover {
+  background: #C5B2CC;
+}
+
+.assignment-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.assignment-id {
+  display: block;
+  margin-bottom: 6px;
+  color: #765B79;
+  font-size: 11px;
+}
+
+.assignment-card-heading h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.assignment-status {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.assignment-status.pending {
+  background: #E8D7B6;
+  color: #74572C;
+}
+
+.assignment-status.in-progress {
+  background: #C5B2CC;
+  color: #49354E;
+}
+
+.assignment-status.completed {
+  background: #C4D8C6;
+  color: #3E6245;
+}
+
+.assignment-severity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #624B67;
+  font-size: 12px;
+}
+
+.assignment-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.assignment-metadata div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #624B67;
+  font-size: 12px;
+}
+
+.assignment-metadata svg {
+  flex-shrink: 0;
+  color: #765B79;
+}
+
+.assignments-empty {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 25px;
+  border: 1px dashed #B49DBD;
+  border-radius: 15px;
+  background: #D7C9DC;
+  text-align: center;
+}
+
+.assignments-empty-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #C5B2CC;
+  color: #49354E;
+}
+
+.assignments-empty h3 {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.assignments-empty p {
+  max-width: 390px;
+  color: #765B79;
+  font-size: 13px;
+  line-height: 1.6;
+}

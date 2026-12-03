@@ -1,0 +1,260 @@
+
+.cameras-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: #49354E;
+}
+
+.cameras-heading h1 {
+  color: #49354E;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.cameras-heading p {
+  color: #765B79;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cameras-toolbar {
+  display: flex;
+  width: 100%;
+}
+
+.camera-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 650px;
+  height: 48px;
+  padding: 0 16px;
+  background: #D7C9DC;
+  border: 1px solid #C5B2CC;
+  border-radius: 12px;
+  color: #765B79;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.camera-search:focus-within {
+  border-color: #765B79;
+  box-shadow: 0 0 0 3px rgba(118, 91, 121, 0.12);
+}
+
+.camera-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #49354E;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.camera-search input::placeholder {
+  color: #8D7891;
+}
+
+.camera-area-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.camera-filter {
+  padding: 10px 20px;
+  border: 1px solid #C5B2CC;
+  border-radius: 9px;
+  background: #D7C9DC;
+  color: #49354E;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.camera-filter:hover {
+  background: #C5B2CC;
+  border-color: #B49DBD;
+}
+
+.camera-filter:active {
+  background: #B49DBD;
+  transform: scale(0.97);
+}
+
+.camera-filter.active {
+  background: #49354E;
+  border-color: #49354E;
+  color: #F4EFF3;
+}
+
+.camera-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 5px;
+  background: #D7C9DC;
+  border: 1px solid #C5B2CC;
+  border-radius: 12px;
+}
+
+.camera-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #765B79;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.camera-tab:hover {
+  background: #C5B2CC;
+  color: #49354E;
+}
+
+.camera-tab:active {
+  background: #B49DBD;
+}
+
+.camera-tab.active {
+  background: #49354E;
+  color: #F4EFF3;
+}
+
+.camera-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 25px;
+  background: #D7C9DC;
+  border: 1px solid #C5B2CC;
+  border-radius: 16px;
+}
+
+.camera-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.camera-section-heading h2 {
+  color: #49354E;
+  font-size: 19px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+
+.camera-section-heading p {
+  color: #765B79;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.camera-live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #765B79;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.camera-empty {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 30px;
+  border: 1px dashed #9E86A7;
+  border-radius: 13px;
+  background: #EAE1EB;
+  color: #765B79;
+  text-align: center;
+}
+
+.camera-empty-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #B49DBD;
+  color: #49354E;
+}
+
+.camera-empty h3 {
+  color: #49354E;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.camera-empty p {
+  max-width: 430px;
+  color: #765B79;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.camera-filter:focus-visible,
+.camera-tab:focus-visible {
+  outline: 2px solid #765B79;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .cameras-page {
+    gap: 20px;
+  }
+
+  .cameras-heading h1 {
+    font-size: 25px;
+  }
+
+  .camera-results {
+    padding: 18px;
+  }
+
+  .camera-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .camera-tabs {
+    width: 100%;
+  }
+
+  .camera-tab {
+    flex: 1;
+    padding: 0 10px;
+  }
+
+  .camera-empty {
+    min-height: 250px;
+    padding: 22px;
+  }
+}

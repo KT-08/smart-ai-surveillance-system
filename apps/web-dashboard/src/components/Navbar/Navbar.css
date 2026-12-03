@@ -1,0 +1,117 @@
+
+.navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5DFE8;
+  gap: 24px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.sidebar-toggle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #E5DFE8;
+  border-radius: 10px;
+  background: #F4EFF3;
+  color: #49354E;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.sidebar-toggle:hover {
+  background: #D7DFE8;
+  border-color: #9BAFC2;
+}
+
+.sidebar-toggle:active {
+  background: #9BAFC2;
+  transform: scale(0.96);
+}
+
+.sidebar-toggle:focus-visible {
+  outline: 2px solid #765B79;
+  outline-offset: 3px;
+}
+
+.navbar-search {
+  width: 100%;
+  max-width: 380px;
+}
+
+.navbar-search input {
+  width: 100%;
+  height: 43px;
+  padding: 0 16px;
+  border: 1px solid #D7DFE8;
+  border-radius: 10px;
+  background: #F8F6F8;
+  color: #49354E;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar-search input:focus {
+  border-color: #9BAFC2;
+  box-shadow: 0 0 0 3px rgba(155, 175, 194, 0.18);
+}
+
+.navbar-search input::placeholder {
+  color: #93869A;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-user button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #D7DFE8;
+  color: #49354E;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.navbar-user button:hover {
+  background: #9BAFC2;
+}
+
+.navbar-user button:active {
+  transform: scale(0.96);
+}
+
+.navbar-user p {
+  color: #49354E;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar-user span {
+  color: #765B79;
+  font-size: 12px;
+}
