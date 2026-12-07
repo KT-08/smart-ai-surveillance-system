@@ -67,3 +67,13 @@ async def update_user_status(
     await session.refresh(user)
 
     return user
+
+
+async def get_active_users(
+    session: AsyncSession,
+):
+    result = await session.execute(
+        select(User).where(User.is_active.is_(True))
+    )
+
+    return list(result.scalars().all())
