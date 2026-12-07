@@ -10,16 +10,26 @@ type SidebarItem = {
 }
 
 type DashboardLayoutProps = {
-  items: SidebarItem[]
+  items?: SidebarItem[]
   userName: string
   role: string
   children: ReactNode
 }
 
-function DashboardLayout({
-  items,
-  children,
-}: DashboardLayoutProps) {
+const navigationItems: SidebarItem[] = [
+  { id: 'home', label: 'Home', path: '/dashboard' },
+  { id: 'users', label: 'Users', path: '/users' },
+  { id: 'live-monitoring', label: 'Live Monitoring', path: '/live-monitoring' },
+  { id: 'locations', label: 'Locations', path: '/locations' },
+  { id: 'cameras', label: 'Cameras', path: '/cameras' },
+  { id: 'incidents', label: 'Incidents', path: '/incidents' },
+  { id: 'alerts-notifications', label: 'Alerts & Notifications', path: '/alerts-notifications' },
+  { id: 'my-assignments', label: 'My Assignments', path: '/my-assignments' },
+  { id: 'reports', label: 'Reports', path: '/reports' },
+  { id: 'my-profile', label: 'My Profile', path: '/my-profile' },
+]
+
+function DashboardLayout({ children }: DashboardLayoutProps) {
   const [isSidebarVisible, setIsSidebarVisible] = useState(true)
 
   function toggleSidebar() {
@@ -35,7 +45,7 @@ function DashboardLayout({
             : 'sidebar-container hidden'
         }
       >
-        <Sidebar items={items} />
+        <Sidebar items={navigationItems} />
       </div>
 
       <main className="dashboard-main">

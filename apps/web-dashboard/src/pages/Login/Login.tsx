@@ -1,23 +1,49 @@
 
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { login } from '../../services/auth'
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  // Display login page
+  const navigate = useNavigate()
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setError('')
+    setLoading(true)
+
+    try {
+      await login({ email, password })
+      navigate('/dashboard')
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Unable to sign in. Please try again.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div className="login-page">
       <div className="login-container">
         <h1>Civic Monitor</h1>
         <p>Sign in to continue</p>
 
-        <form>
+        <form onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="username">Username</label>
+            <label htmlFor="email">Email</label>
             <input
-              type="text"
-              id="username"
-              placeholder="Enter your username"
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               required
             />
           </div>
@@ -30,6 +56,8 @@ function Login() {
                 type={showPassword ? 'text' : 'password'}
                 id="password"
                 placeholder="Enter your password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
                 required
               />
 
@@ -39,8 +67,9 @@ function Login() {
                 role="button"
                 tabIndex={0}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
                     setShowPassword(!showPassword)
                   }
                 }}
@@ -63,12 +92,20 @@ function Login() {
           </div>
 
           <div className="forgot-password">
-            <a href="#" onClick={(e) => e.preventDefault()}>
+            <a href="#" onClick={(event) => event.preventDefault()}>
               Forgot Password?
             </a>
           </div>
 
-          <button type="button">Sign In</button>
+          {error && (
+            <p className="login-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button type="submit" disabled={loading}>
+            {loading ? 'Signing In...' : 'Sign In'}
+          </button>
         </form>
       </div>
     </div>

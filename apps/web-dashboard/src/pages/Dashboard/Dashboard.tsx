@@ -7,6 +7,7 @@ const adminMenuItems = [
   { id: 'roles-permissions', label: 'Roles & Permissions', path: '/roles-permissions' },
   { id: 'users', label: 'Users', path: '/users' },
   { id: 'live-monitoring', label: 'Live Monitoring', path: '/live-monitoring' },
+  { id: 'locations', label: 'Locations', path: '/locations' },
   { id: 'cameras', label: 'Cameras', path: '/cameras' },
   { id: 'incidents', label: 'Incidents', path: '/incidents' },
   { id: 'alerts-notifications', label: 'Alerts & Notifications', path: '/alerts-notifications' },
@@ -28,7 +29,7 @@ function Dashboard() {
       <div className="dashboard-home">
         <div className="dashboard-heading">
           <h1>Home</h1>
-          <p><p>Welcome to your workspace. Monitor activity and stay up to date.</p></p>
+          <p>Welcome to your workspace. Monitor activity and stay up to date.</p>
         </div>
 
         <div className="dashboard-statistics">

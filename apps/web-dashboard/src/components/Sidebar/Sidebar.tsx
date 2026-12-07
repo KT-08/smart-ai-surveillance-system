@@ -5,6 +5,7 @@ import {
   ShieldCheck,
   Users,
   Monitor,
+  MapPin,
   Camera,
   AlertCircle,
   Bell,
@@ -26,9 +27,10 @@ type SidebarProps = {
 
 const sidebarIcons = {
   home: House,
-  'roles-permissions': ShieldCheck,
+  roles: ShieldCheck,
   users: Users,
   'live-monitoring': Monitor,
+  locations: MapPin,
   cameras: Camera,
   incidents: AlertCircle,
   'alerts-notifications': Bell,
